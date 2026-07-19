@@ -1,0 +1,62 @@
+<nav class="navbar navbar-inverse app-topnav" ng-controller="AuthController">
+  <div class="container-fluid">
+    <div class="navbar-header">
+      <a class="navbar-brand" ui-sref="invoice-create">Invoice App</a>
+    </div>
+    <ul class="nav navbar-nav navbar-right">
+      <li><a ui-sref="invoice-create">New Invoice</a></li>
+      <li><a ui-sref="invoice-list">Invoices</a></li>
+      <li><a ui-sref="profile">Profile</a></li>
+      <li><a href="" ng-click="logout()">Logout</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="app-page">
+  <div class="app-panel">
+    <div class="clearfix page-actions">
+      <a ui-sref="profile" class="btn btn-default btn-sm">Back to Profile</a>
+    </div>
+
+    <h2 style="text-transform: capitalize;">{{title}} List</h2>
+
+    <div ng-show="successMsg" class="alert alert-success">{{successMsg}}</div>
+    <div ng-show="serverErrors" class="alert alert-danger">
+      <ul ng-repeat="error in serverErrors" style="margin:0;padding-left:18px;">
+        <li>{{error}}</li>
+      </ul>
+    </div>
+
+    <p class="muted-empty" ng-hide="List.length">No {{title}} found yet.</p>
+
+    <div class="table-responsive" ng-show="List.length">
+      <table class="table table-bordered table-striped table-invoices">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Number</th>
+            <th>Bill To</th>
+            <th>Total</th>
+            <th>Date</th>
+            <th style="width:140px;">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="invoice in List">
+            <td>{{invoice.id}}</td>
+            <td>{{meta(invoice).number || '—'}}</td>
+            <td>{{meta(invoice).billTo || '—'}}</td>
+            <td>${{meta(invoice).total || '0'}}</td>
+            <td>{{meta(invoice).date1 || '—'}}</td>
+            <td class="actions">
+              <a class="btn btn-primary btn-xs" ui-sref="invoice-edit({id: invoice.id})">Edit</a>
+              <button type="button" class="btn btn-danger btn-xs" ng-click="deleteInvoice(invoice.id)">Delete</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <ul class="pagination" ng-show="List.length" uib-pagination total-items="InvoiceListLength" ng-model="currentPage" ng-change="pageChanged()" boundary-links="true" max-size="5"></ul>
+  </div>
+</div>

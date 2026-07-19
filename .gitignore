@@ -1,0 +1,37 @@
+# Dependencies
+laravel/vendor/
+laravel/node_modules/
+**/node_modules/
+
+# Env / secrets
+laravel/.env
+**/.env
+**/.env.local
+
+# Laravel runtime
+laravel/storage/logs/*
+laravel/storage/framework/cache/*
+laravel/storage/framework/sessions/*
+laravel/storage/framework/views/*
+!laravel/storage/logs/.gitkeep
+!laravel/storage/framework/cache/.gitkeep
+!laravel/storage/framework/sessions/.gitkeep
+!laravel/storage/framework/views/.gitkeep
+laravel/bootstrap/cache/*.php
+
+# Legacy backup (local only)
+laravel-legacy/
+
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.log
+/tmp/
+
+# Uploaded user content (keep folder structure)
+laravel/uploaded_files/invoice_logos/*
+!laravel/uploaded_files/invoice_logos/.gitkeep
+laravel/uploaded_files/profile_pics/*
+!laravel/uploaded_files/profile_pics/.gitkeep

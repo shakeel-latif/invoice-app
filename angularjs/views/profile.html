@@ -1,0 +1,143 @@
+<style type="text/css">
+.noselect {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none
+}
+.logo {
+    text-align: left;
+    position: relative;
+    width: 200px;
+    display: table-cell;
+    vertical-align: middle;
+    overflow: hidden
+}
+.logo .placeholder {
+    width: 100%;
+    height: 130px;
+    background: #f5f5f5;
+    border-radius: 4px;
+    text-align: center;
+    padding: 50px 0 0;
+    border: 1px solid rgba(0, 0, 0, .1)
+}
+.logo .placeholder .main {
+    font-size: 1.2em;
+    color: #777
+}
+.logo img {
+    border-radius: 4px;
+    max-width: 200px;
+    max-height: 150px;
+    overflow: hidden
+}
+.logo input[type=file] {
+    cursor: pointer!important;
+    width: 100%;
+    height: 20px;
+    left: 0;
+    opacity: 0;
+    position: absolute;
+    padding: 0;
+    line-height: 100%
+}
+.logo .remove-logo {
+    position: absolute;
+    display: block;
+    top: 5px;
+    left: 5px;
+    padding: 0 5px;
+    text-align: center;
+    border-radius: 3px;
+    color: #fff;
+    background: #3a3a3a;
+    box-shadow: none;
+    border: none;
+    cursor: pointer;
+}
+</style>
+
+<nav class="navbar navbar-inverse app-topnav" ng-controller="AuthController">
+  <div class="container-fluid">
+    <div class="navbar-header">
+      <a class="navbar-brand" ui-sref="invoice-create">Invoice App</a>
+    </div>
+    <ul class="nav navbar-nav navbar-right">
+      <li><a ui-sref="invoice-create">New Invoice</a></li>
+      <li><a ui-sref="invoice-list">Invoices</a></li>
+      <li><a ui-sref="profile" class="active">Profile</a></li>
+      <li><a href="" ng-click="logout()">Logout</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="app-page">
+  <div class="app-panel profile-form">
+    <h2>Business Profile</h2>
+
+    <ul class="profile-stats">
+      <li><a ui-sref="invoice-list-type({type: 'Quotation'})">Quotation ({{invoice.Quotation || 0}})</a></li>
+      <li><a ui-sref="invoice-list-type({type: 'Invoice'})">Invoice ({{invoice.Invoice || 0}})</a></li>
+      <li><a ui-sref="invoice-list-type({type: 'Receipt'})">Receipt ({{invoice.Receipt || 0}})</a></li>
+    </ul>
+
+    <div ng-show="successMsg" class="alert alert-success">{{successMsg}}</div>
+
+    <form name="profile" ng-submit="updateProfile(profile.$valid, formData)" novalidate>
+
+      <div ng-show="serverErrors" class="alert alert-danger">
+        <ul ng-repeat="error in serverErrors" style="margin-left:-30px;list-style:none;">
+          <li>{{error}}</li>
+        </ul>
+      </div>
+
+      <div class="logo noselect profile-logo" style="cursor:pointer;">
+        <div class="placeholder" ng-hide="formData.file" ngf-drop ngf-select ng-model="formData.file" accept="image/*">
+          <div class="main"><span class="ion-plus-round"></span> Add Your Logo</div>
+        </div>
+        <img ng-show="formData.file" ngf-drop ngf-select ng-model="formData.file" accept="image/*" ngf-thumbnail="formData.file" class="thumb" alt="Business Logo">
+        <span ng-click="formData.file = null" ng-show="formData.file" class="remove-logo ion-close-round">X</span>
+      </div>
+
+      <div class="form-group" ng-class="{ 'has-error' : (profile.$submitted && !profile.BusinessName.$valid) || (profile.BusinessName.$touched && !profile.BusinessName.$valid) }">
+        <label class="control-label" for="BusinessName">Business Name</label>
+        <input class="form-control" ng-model="formData.business_name" type="text" placeholder="Business Name" id="BusinessName" name="BusinessName" maxlength="50"/>
+
+        <div ng-show="profile.$submitted || profile.BusinessName.$touched">
+          <p ng-show="profile.BusinessName.$error.maxlength" class="help-block">Business name is too long (max 50 characters).</p>
+        </div>
+      </div>
+
+      <div class="form-group" ng-class="{ 'has-error' : (profile.$submitted && !profile.Address.$valid) || (profile.Address.$touched && !profile.Address.$valid) }">
+        <label class="control-label" for="Address">Address</label>
+        <input class="form-control" ng-model="formData.address" type="text" placeholder="Address" id="Address" name="Address" maxlength="150"/>
+
+        <div ng-show="profile.$submitted || profile.Address.$touched">
+          <p ng-show="profile.Address.$error.maxlength" class="help-block">Address is too long (max 150 characters).</p>
+        </div>
+      </div>
+
+      <div class="form-group" ng-class="{ 'has-error' : (profile.$submitted && !profile.Phone.$valid) || (profile.Phone.$touched && !profile.Phone.$valid) }">
+        <label class="control-label" for="Phone">Phone Number</label>
+        <input class="form-control" phone-number ng-model="formData.phone" type="tel" id="Phone" name="Phone"/>
+
+        <div ng-show="profile.$submitted || profile.Phone.$touched">
+          <p ng-show="profile.Phone.$error.p" class="help-block">Please enter a valid phone number.</p>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="Footer">Footer</label>
+        <textarea id="Footer" name="Footer" class="form-control" ck-editor ng-model="formData.footer" placeholder="Footer"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="TermsConditions">Terms &amp; Conditions</label>
+        <textarea id="TermsConditions" name="TermsConditions" class="form-control" ck-editor ng-model="formData.terms_conditions" placeholder="Terms & Conditions"></textarea>
+      </div>
+
+      <button type="submit" class="btn btn-success">Update Profile</button>
+    </form>
+  </div>
+</div>

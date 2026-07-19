@@ -1,0 +1,55 @@
+<div class="modal-content">
+	 <!-- Modal Header -->
+    <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" ng-click="cancel()">
+           <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+        </button>
+        <h4 class="modal-title">Sign In</h4>
+    </div>
+
+    <!-- Modal Body -->
+    <div class="modal-body">
+    	<form name="login" ng-submit="loginForm(formData, login.$valid)" novalidate>
+			<div ng-if="login_error !== false" class="alert alert-danger">
+				<h4>{{login_error}}</h4>
+			</div>
+
+			<div ng-show="serverErrors" class="alert alert-danger">
+				<ul ng-repeat="error in serverErrors" style="margin-left:-30px;list-style:none;">
+					<li>{{error}}</li>
+				</ul>
+			</div>
+
+			<div class="form-group" ng-class="{ 'has-error' : (login.$submitted && !login.email.$valid) || (login.email.$touched && !login.email.$valid) }">
+				<!--ie8, ie9 does not support html5 placeholder, so we just show field title for that-->
+				<label class="control-label visible-ie8 visible-ie9" for="email">Username</label>
+				<input class="form-control" ng-model="formData.email" type="email" placeholder="Username" id="email" name="email" ng-pattern="/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/" ng-required="true"/>
+
+				<!--email Validation errors -->
+		        <div ng-show="login.$submitted || login.email.$touched">
+		            <p ng-show="login.email.$error.required" class="help-block">Email Address is required.</p>
+		            <p ng-show="login.email.$error.pattern" class="help-block">Email Address is not Valid!.</p>
+		        </div>
+		        <!--email Validation errors -->
+			</div>
+
+			<div class="form-group" ng-class="{ 'has-error' : (login.$submitted && !login.password.$valid) || (login.password.$touched  && !login.password.$valid) }">
+				<label class="control-label visible-ie8 visible-ie9" for="password">Password</label>
+				<input class="form-control" ng-model="formData.password" type="password" placeholder="Password" id="password" name="password" ng-required="true"/>
+				
+				<!--password Validation errors -->
+		        <div ng-show="login.$submitted || login.password.$touched">
+		            <p ng-show="login.password.$error.required" class="help-block">Password is required.</p>
+		        </div>
+		        <!--password Validation errors -->
+			</div>
+
+			<label class="rememberme check"><input type="checkbox" data-ng-model="formData.remember" name="remember"/>Remember </label>
+			<button type="submit" class="btn btn-success uppercase">Login</button>
+    	</form>
+	</div>
+	<!-- Modal Footer -->
+    <div class="modal-footer">
+        <a href="#/" ng-click="forget_password()" id="forget-password" class="forget-password">Forgot Password?</a>
+    </div>
+</div>

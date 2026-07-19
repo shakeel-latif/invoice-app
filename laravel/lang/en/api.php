@@ -1,0 +1,35 @@
+<?php
+return [
+	'errorMessage' => 'The following Validations are failed.',
+	'wrongCredentials' => 'Either email is wrong or password.',
+    'someProblem' => 'Something Went wrong on Server Side, Please try again later.',
+    'operationFailed' => 'There is some problem, please try again later',
+    'privilege' => 'You do not have rights to access this page.',
+    'loginSuccess' => 'User Logged in Successfully!',
+    'logout' => 'User Logged out successfully!',
+    'verifyAccountE' => 'Please Verify your Account first!',
+    'tokenExpired' => 'Session Expire, Please login again.',
+    'tokenInvalid' => 'Token Invalid, Please Provide Correct Token!',
+    'tokenNotProvided' => 'Bad Request, Token not Provided.',
+    'userNotFound' => 'User Not Found, Please Check Your Credentials.',
+    'userCreateSuccess' => 'User Created Successfully!',
+    'userProfileUpdated' => 'Profile Updated Successfully!',
+    'emailNotExist' => 'Email address does not exists!',
+    'pwdResetEmailSend' => 'Password Reset Email Has Been Sent',
+    'pwdResetTokenExpired' => 'Token does not match ( or expire ), please again make request for Password reset!',
+    'pwdResetTokenVerified' => 'Token Verified successfully!',
+    'pwdResetTokenNotMatch' => 'Token Does not match!',
+    'pwdUpdateSuccess' => 'Password has been updated successfully!',
+    'passwordChange' => "Password changed successfully.",
+
+    'EmailSent' => 'Email sent Successfully!',
+    'confirmMailSent' => 'Confirmation email has been sent!',
+    'confirmMailTokenExpired' => 'Confirmation token is invalid or expired!',
+    'confirmMailTokenVerified' => 'Account verified successfully!',
+
+    'InvoiceNotFound' => 'Invoice Not found!',
+    'InvoiceDeletedSuccess' => 'Invoice deleted Successfully!',
+    'invoiceFirstReceipt' => 'Please Create first Receipt before Invoice',
+    'invoiceFirstQuotation' => 'Please Create first Quotation before Receipt',
+    'invoiceFirstCreateQuotation' => 'First Create New Quotation!'
+];

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" data-ng-app="InvoiceApp">
+<head lang="en">
+    <!-- <base href="/" /> -->
+    <title data-ng-bind="'Invoice App | ' + $state.current.data.pageTitle"></title>
+    <meta charset="utf-8">
+    <!-- Mobile Specific Meta -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <link rel="shortcut icon" href="assets/images/favicon.ico">
+    <link rel="stylesheet" type="text/css" href="assets/css/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="assets/css/login.css">
+    <link rel="stylesheet" type="text/css" href="assets/css/app.css">
+    <link rel="stylesheet" type="text/css" href="assets/js/ckeditor/contents.css">
+    <link rel="stylesheet" type="text/css" href="assets/js/intl-tel-input/css/intlTelInput.css">
+</head>
+
+<body class="ng-cloak" ng-controller="BaseController">
+
+    <ui-view>loading...</ui-view>
+
+    <form method="post" class="form-horizontal" id="pdf_form">
+        <input id="invoice_field" type="hidden" name="invioce-data" />
+    </form>
+
+    
+    <!-- jquery file... -->
+    <script type="text/javascript" src="assets/js/jquery.min.js"></script>
+    <!-- bootstrap file... -->
+    <script type="text/javascript" src="assets/js/bootstrap.min.js"></script>
+    <!-- ckeditor file... -->
+    <script type="text/javascript" src="assets/js/ckeditor/ckeditor.js"></script>
+    <!-- phone number file... -->
+    <script type="text/javascript" src="assets/js/intl-tel-input/js/intlTelInput.min.js"></script>
+    <!-- custom js code (purely jquery & javascript relevent) -->
+    <script defer src="assets/js/custom.js"></script>
+    <!-- angular js -->
+    <script type="text/javascript" src="assets/ng/angular.min.js"></script>
+    <!-- angular js FILE Upload -->
+    <script type="text/javascript" src="assets/ng/modules/ng-file-upload/ng-file-upload.min.js"></script>
+    <script type="text/javascript" src="assets/ng/modules/ng-file-upload/ng-file-upload-shim.min.js"></script>
+    <!-- angular js ui bootstrap -->
+    <script type="text/javascript" src="assets/ng/modules/ui-bootstrap-tpls.min.js"></script>
+    <!-- angular js ui router -->
+    <script type="text/javascript" src="assets/ng/modules/angular-ui-router.min.js"></script>
+    <!-- angular js sanitize module -->
+    <script type="text/javascript" src="assets/ng/modules/angular-sanitize.min.js"></script>
+    <!-- angular js cookies -->
+    <script type="text/javascript" src="assets/ng/modules/angular-cookies.min.js"></script>
+    <!-- app definition -->
+    <script type="text/javascript" src="app.js"></script>
+    <!-- api resources paths -->
+
+    <!-- services -->
+    <script type="text/javascript" src="services/constants.js"></script>
+    <script type="text/javascript" src="services/routesMangement.js"></script>
+    <script type="text/javascript" src="services/session.js"></script>
+    <script type="text/javascript" src="services/common.js"></script>
+    <script type="text/javascript" src="services/httpRequest.js"></script>
+    <script type="text/javascript" src="services/helper.js"></script>
+    <script type="text/javascript" src="services/flash.js"></script>
+    <!--directives -->
+    <script type="text/javascript" src="directives/anchor.js"></script>
+    <script type="text/javascript" src="directives/confirmPassword.js"></script>
+    <script type="text/javascript" src="directives/ckEditor.js"></script>
+    <script type="text/javascript" src="directives/phoneNumber.js"></script>
+    <!--services-->
+    <script type="text/javascript" src="controllers/AuthController.js"></script>
+    <!-- <script type="text/javascript" src="controllers/UserController.js"></script> -->
+    <script type="text/javascript" src="controllers/DashboardController.js"></script>
+    <script type="text/javascript" src="controllers/ProfileController.js"></script>
+
+</body>
+</html>

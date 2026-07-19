@@ -1,0 +1,2306 @@
+    <style>
+    .invoice-box{
+        max-width:800px;
+        margin:auto;
+        padding:30px;
+        border:1px solid #eee;
+        box-shadow:0 0 10px rgba(0, 0, 0, .15);
+        font-size:16px;
+        line-height:24px;
+        font-family:'Helvetica Neue', 'Helvetica', Helvetica, Arial, sans-serif;
+        color:#555;
+    }
+    
+    .invoice-box table{
+        width:100%;
+        line-height:inherit;
+        text-align:left;
+    }
+    
+    .invoice-box table td{
+        padding:5px;
+        vertical-align:top;
+    }
+    
+    .invoice-box table tr td:nth-child(2){
+        text-align:right;
+    }
+    
+    .invoice-box table tr.top table td{
+        padding-bottom:20px;
+    }
+    
+    .invoice-box table tr.top table td.title{
+        font-size:45px;
+        line-height:45px;
+        color:#333;
+    }
+    
+    .invoice-box table tr.information table td{
+        padding-bottom:40px;
+    }
+    
+    .invoice-box table tr.heading td{
+        background:#eee;
+        border-bottom:1px solid #ddd;
+        font-weight:bold;
+    }
+    
+    .invoice-box table tr.details td{
+        padding-bottom:20px;
+    }
+    
+    .invoice-box table tr.item td{
+        border-bottom:1px solid #eee;
+    }
+    
+    .invoice-box table tr.item.last td{
+        border-bottom:none;
+    }
+    
+    .invoice-box table tr.total td:nth-child(2){
+        border-top:2px solid #eee;
+        font-weight:bold;
+    }
+    
+    @media only screen and (max-width: 600px) {
+        .invoice-box table tr.top table td{
+            width:100%;
+            display:block;
+            text-align:center;
+        }
+        
+        .invoice-box table tr.information table td{
+            width:100%;
+            display:block;
+            text-align:center;
+        }
+    }
+
+
+
+/*something*/
+
+
+
+.dropdown-menu-sm,
+.input-amount.with-selector .dropdown-menu {
+    min-width: 75px
+}
+.feedback .expandingText,
+.invoice .contact .value .expandingText {
+    min-height: 60px
+}
+.input-amount .addon,
+.noselect {
+    -webkit-touch-callout: none;
+    -khtml-user-select: none
+}
+
+.lead {
+    font-size: 18px;
+    color: #777
+}
+a:active:not(.btn),
+a:not(.btn),
+a:visited:not(.btn) {
+    color: #4b94d9
+}
+a:hover:not(.btn) {
+    color: #0466bd;
+    text-decoration: none
+}
+.learn-more,
+.learn-more h1,
+.learn-more h2,
+.learn-more h3,
+.learn-more h4,
+.learn-more h5,
+.learn-more h6,
+.navbar.navbar-invoiced .btns li .btn-link,
+.navbar.navbar-invoiced .btns li .btn-primary {
+    color: #fff
+}
+.background {
+    z-index: 0;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    position: fixed;
+    background: #eee;
+    background: -moz-linear-gradient(top, #eee 0, #eee 71%, #ddd 100%);
+    background: -webkit-gradient(linear, left top, left bottom, color-stop(0, #eee), color-stop(71%, #eee), color-stop(100%, #ddd));
+    background: -webkit-linear-gradient(top, #eee 0, #eee 71%, #ddd 100%);
+    background: -o-linear-gradient(top, #eee 0, #eee 71%, #ddd 100%);
+    background: -ms-linear-gradient(top, #eee 0, #eee 71%, #ddd 100%);
+    background: linear-gradient(to bottom, #eee 0, #eee 71%, #ddd 100%)
+}
+.navbar {
+    margin: 0;
+    border-radius: 0
+}
+.navbar a {
+    outline: 0
+}
+.navbar .navbar-header .navbar-brand {
+    line-height: 50px;
+    padding: 12px 0 0;
+    margin: 0 20px
+}
+.navbar .btns {
+    list-style-type: none;
+    margin: 0 0 0 30px;
+    padding: 0;
+    width: 205px;
+    float: left
+}
+.navbar .btns li {
+    float: left;
+    height: 50px;
+    margin: 0;
+    padding: 0
+}
+.navbar .btns li a {
+    margin-top: 9px;
+    outline: 0;
+    width: 100px
+}
+.navbar .btns li .btn-link {
+    outline: 0;
+    border: 2px solid transparent
+}
+.navbar .btns li .btn-link:hover,
+.navbar .btns li .btn-primary:hover {
+    background: #4b94d9;
+    text-decoration: none;
+    border-color: transparent
+}
+.navbar .btns li .btn-link:focus,
+.navbar .btns li .btn-primary:focus {
+    text-decoration: none
+}
+.navbar .btns li:not(:first-child) {
+    margin-left: 5px
+}
+.navbar.navbar-invoiced {
+    background: #353940;
+    border: none
+}
+.navbar.navbar-invoiced .btns li a {
+    text-shadow: 1px 1px 0 rgba(0, 0, 0, .5)
+}
+.navbar.navbar-invoiced .btns li .btn-link:hover {
+    background: rgba(255, 255, 255, .25)
+}
+.navbar.navbar-invoiced .btns li .btn-primary:hover {
+    background: #4b94d9
+}
+.navbar.navbar-invoiced .btns li.active .btn {
+    background: rgba(0, 0, 0, .5)!important;
+    color: #fff;
+    border-color: transparent
+}
+.learn-more {
+    position: relative;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    height: 0;
+    overflow: hidden;
+    background: #212126;
+    background: -moz-linear-gradient(top, #212126 0, #353940 100%);
+    background: -webkit-gradient(linear, left top, left bottom, color-stop(0, #212126), color-stop(100%, #353940));
+    background: -webkit-linear-gradient(top, #212126 0, #353940 100%);
+    background: -o-linear-gradient(top, #212126 0, #353940 100%);
+    background: -ms-linear-gradient(top, #212126 0, #353940 100%);
+    background: linear-gradient(to bottom, #212126 0, #353940 100%);
+    filter: progid: DXImageTransform.Microsoft.gradient(startColorstr='#212126', endColorstr='#353940', GradientType=0)
+}
+.learn-more .container {
+    padding: 0;
+    margin: 0 auto
+}
+.learn-more .container .inner {
+    max-width: 715px;
+    padding: 20px 30px 30px;
+    margin: 0
+}
+.learn-more h1 {
+    margin: 0 0 10px;
+    padding: 0;
+    font-size: 24px;
+    text-shadow: 1px 1px 0 #000
+}
+.learn-more h2,
+.learn-more p {
+    color: #ddd;
+    text-shadow: 1px 1px 0 #000;
+    font-size: 16px
+}
+.learn-more h2 {
+    margin: 0 0 15px;
+    padding: 0
+}
+.learn-more p {
+    font-weight: 300;
+    line-height: 1.65em
+}
+.learn-more .btn-link {
+    color: #fff;
+    padding-top: 4px
+}
+.learn-more .btn-link:hover {
+    color: #fff
+}
+.learn-more.show {
+    height: 237px
+}
+.learn-more.animate {
+    transition: height .5s ease
+}
+.learn-more+.container,
+.navbar+.container {
+    margin: 30px auto 0
+}
+.container {
+    z-index: 1;
+    position: relative
+}
+#theForm {
+    padding: 0!important;
+    margin: 0!important
+}
+.btn {
+    font-family: Lato, Helvetica, sans-serif;
+    box-shadow: 0 1px 0 1px rgba(0, 0, 0, .04);
+    border-radius: 4px;
+    text-rendering: optimizelegibility;
+    -webkit-font-smoothing: antialiased;
+    border-width: 0 0 2px;
+    border-color: rgba(0, 0, 0, .1);
+    text-shadow: 1px 1px 1px rgba(0, 0, 0, .25)
+}
+.btn-link,
+.btn-white {
+    border-bottom: none;
+    text-shadow: none;
+    box-shadow: none
+}
+.btn:not(.btn-link):hover {
+    opacity: .9
+}
+.btn.disabled,
+.btn[disabled],
+fieldset[disabled] .btn {
+    opacity: .35!important
+}
+.btn[disabled=disabled] {
+    cursor: not-allowed;
+    pointer-events: auto
+}
+.btn-link {
+    color: #4b94d9
+}
+.btn-link:hover {
+    color: #0466bd
+}
+.btn-white {
+    background: 0 0
+}
+.btn-white:focus,
+.btn-white:hover {
+    box-shadow: none;
+    color: #0466bd
+}
+.btn-white.active {
+    box-shadow: none;
+    color: #4b94d9
+}
+.btn-default {
+    background-color: #cfcfcf;
+    background-repeat: repeat-x;
+    filter: progid: DXImageTransform.Microsoft.gradient(startColorstr="#ededed", endColorstr="#cecece");
+    background-image: -khtml-gradient(linear, left top, left bottom, from(#ededed), to(#cecece));
+    background-image: -moz-linear-gradient(top, #ededed, #cecece);
+    background-image: -ms-linear-gradient(top, #ededed, #cecece);
+    background-image: -webkit-gradient(linear, left top, left bottom, color-stop(0, #ededed), color-stop(100%, #cecece));
+    background-image: -webkit-linear-gradient(top, #ededed, #cecece);
+    background-image: -o-linear-gradient(top, #ededed, #cecece);
+    background-image: linear-gradient(#ededed, #cecece);
+    border-color: #cecece #cecece #c7c7c7;
+    color: #333;
+    text-shadow: 0 1px 1px rgba(255, 255, 255, .19)
+}
+.btn-danger,
+.btn-primary,
+.btn-success {
+    background-repeat: repeat-x;
+    color: #fff
+}
+.btn-primary {
+    background-color: #007ecc;
+    filter: progid: DXImageTransform.Microsoft.gradient(startColorstr="#009dff", endColorstr="#007dcc");
+    background-image: -khtml-gradient(linear, left top, left bottom, from(#009dff), to(#007dcc));
+    background-image: -moz-linear-gradient(top, #009dff, #007dcc);
+    background-image: -ms-linear-gradient(top, #009dff, #007dcc);
+    background-image: -webkit-gradient(linear, left top, left bottom, color-stop(0, #009dff), color-stop(100%, #007dcc));
+    background-image: -webkit-linear-gradient(top, #009dff, #007dcc);
+    background-image: -o-linear-gradient(top, #009dff, #007dcc);
+    background-image: linear-gradient(#009dff, #007dcc);
+    border-color: #007dcc #007dcc #0076bf;
+    text-shadow: 0 -1px 0 rgba(0, 0, 0, .16)
+}
+.btn-success {
+    background-color: #039900;
+    filter: progid: DXImageTransform.Microsoft.gradient(startColorstr="#03c100", endColorstr="#029900");
+    background-image: -khtml-gradient(linear, left top, left bottom, from(#03c100), to(#029900));
+    background-image: -moz-linear-gradient(top, #03c100, #029900);
+    background-image: -ms-linear-gradient(top, #03c100, #029900);
+    background-image: -webkit-gradient(linear, left top, left bottom, color-stop(0, #03c100), color-stop(100%, #029900));
+    background-image: -webkit-linear-gradient(top, #03c100, #029900);
+    background-image: -o-linear-gradient(top, #03c100, #029900);
+    background-image: linear-gradient(#03c100, #029900);
+    border-color: #029900 #029900 #028f00;
+    text-shadow: 0 -1px 0 rgba(0, 0, 0, .13)
+}
+.btn-danger {
+    background-color: #b31e00;
+    filter: progid: DXImageTransform.Microsoft.gradient(startColorstr="#e52600", endColorstr="#b21d00");
+    background-image: -khtml-gradient(linear, left top, left bottom, from(#e52600), to(#b21d00));
+    background-image: -moz-linear-gradient(top, #e52600, #b21d00);
+    background-image: -ms-linear-gradient(top, #e52600, #b21d00);
+    background-image: -webkit-gradient(linear, left top, left bottom, color-stop(0, #e52600), color-stop(100%, #b21d00));
+    background-image: -webkit-linear-gradient(top, #e52600, #b21d00);
+    background-image: -o-linear-gradient(top, #e52600, #b21d00);
+    background-image: linear-gradient(#e52600, #b21d00);
+    border-color: #b21d00 #b21d00 #a61c00;
+    text-shadow: 0 -1px 0 rgba(0, 0, 0, .16)
+}
+.btn-inverse,
+.btn-warning {
+    background-repeat: repeat-x;
+    text-shadow: 0 -1px 0 rgba(0, 0, 0, .19);
+    color: #fff
+}
+.btn-warning {
+    background-color: #c78800;
+    filter: progid: DXImageTransform.Microsoft.gradient(startColorstr="#ffaf05", endColorstr="#c68700");
+    background-image: -khtml-gradient(linear, left top, left bottom, from(#ffaf05), to(#c68700));
+    background-image: -moz-linear-gradient(top, #ffaf05, #c68700);
+    background-image: -ms-linear-gradient(top, #ffaf05, #c68700);
+    background-image: -webkit-gradient(linear, left top, left bottom, color-stop(0, #ffaf05), color-stop(100%, #c68700));
+    background-image: -webkit-linear-gradient(top, #ffaf05, #c68700);
+    background-image: -o-linear-gradient(top, #ffaf05, #c68700);
+    background-image: linear-gradient(#ffaf05, #c68700);
+    border-color: #c68700 #c68700 #b87d00
+}
+.btn-inverse {
+    background-color: #303030;
+    filter: progid: DXImageTransform.Microsoft.gradient(startColorstr="#4f4f4f", endColorstr="#303030");
+    background-image: -khtml-gradient(linear, left top, left bottom, from(#4f4f4f), to(#303030));
+    background-image: -moz-linear-gradient(top, #4f4f4f, #303030);
+    background-image: -ms-linear-gradient(top, #4f4f4f, #303030);
+    background-image: -webkit-gradient(linear, left top, left bottom, color-stop(0, #4f4f4f), color-stop(100%, #303030));
+    background-image: -webkit-linear-gradient(top, #4f4f4f, #303030);
+    background-image: -o-linear-gradient(top, #4f4f4f, #303030);
+    background-image: linear-gradient(#4f4f4f, #303030);
+    border-color: #303030 #303030 #292929
+}
+.btn-outline,
+.btn-outline:focus,
+.btn-outline:hover {
+    background: 0 0
+}
+.btn-inverse:focus,
+.btn-inverse:hover {
+    color: #fff
+}
+.btn-outline {
+    border-width: 2px;
+    box-shadow: none;
+    text-shadow: none
+}
+.btn-outline.btn-primary {
+    color: #4b94d9;
+    border-color: #4b94d9
+}
+.btn-outline.btn-primary:focus,
+.btn-outline.btn-primary:hover {
+    color: #0466bd;
+    border-color: #0466bd
+}
+.btn-outline.btn-white {
+    color: #fff;
+    border-color: #fff
+}
+.btn-outline.btn-white:focus,
+.btn-outline.btn-white:hover {
+    color: #4b94d9;
+    border-color: #4b94d9
+}
+.btn-outline.btn-success {
+    color: #5cb85c;
+    border-color: #5cb85c
+}
+.dropdown-menu {
+    background: #fff;
+    padding: 5px;
+    border-color: rgba(0, 0, 0, .1)
+}
+.dropdown-menu>li {
+    margin: 1px 0 0
+}
+.dropdown-menu>li>a {
+    background: #fff;
+    color: #777;
+    padding: 5px 15px;
+    font-size: 13px;
+    border-radius: 3px;
+    font-weight: 400;
+    border: none
+}
+.dropdown-menu>li>a:hover {
+    background: #4b94d9;
+    color: #fff;
+    text-shadow: 1px 1px 1px rgba(0, 0, 0, .2)
+}
+.dropdown-menu>li.active>a {
+    background: 0 0;
+    color: #353940;
+    font-weight: 700
+}
+.dropdown-menu>li.active>a:hover {
+    background: #4b94d9;
+    color: #fff;
+    text-shadow: 1px 1px 1px rgba(0, 0, 0, .2)
+}
+.dropdown-menu>li.danger>a {
+    color: #c14543
+}
+.dropdown-menu>li.danger.active>a:hover,
+.dropdown-menu>li.danger>a:hover {
+    background: #c14543;
+    color: #fff
+}
+.dropdown-menu>li.divider {
+    background-color: rgba(0, 0, 0, .1);
+    margin: 5px -5px
+}
+.input-amount,
+.papers {
+    background: #fff;
+    position: relative
+}
+.dropdown-menu>li:first-child {
+    margin-top: 0
+}
+.dropdown-menu:after,
+.dropdown-menu:before {
+    bottom: 100%;
+    border: solid transparent;
+    content: " ";
+    height: 0;
+    width: 0;
+    position: absolute;
+    pointer-events: none
+}
+.dropdown-menu:after {
+    border-color: rgba(255, 255, 255, 0);
+    border-bottom-color: #fff;
+    border-width: 8px;
+    left: 10px
+}
+.dropdown-menu:before {
+    border-color: transparent;
+    border-bottom-color: rgba(0, 0, 0, .1);
+    border-width: 9px;
+    left: 9px
+}
+.dropdown-menu-right {
+    left: auto
+}
+.dropdown-menu.dropdown-menu-right:after {
+    left: auto;
+    right: 10px
+}
+.dropdown-menu.dropdown-menu-right:before {
+    left: auto;
+    right: 9px
+}
+.btn-group.open .dropdown-toggle {
+    box-shadow: none
+}
+.papers {
+    padding: 20px;
+    border: 1px solid #ccc;
+    -webkit-box-shadow: 1px 1px 0 rgba(0, 0, 0, .1), 3px 3px 0 #fff, 4px 4px 0 rgba(0, 0, 0, .125), 6px 6px 0 #fff, 7px 7px 0 rgba(0, 0, 0, .15);
+    -moz-box-shadow: 1px 1px 0 rgba(0, 0, 0, .1), 3px 3px 0 #fff, 4px 4px 0 rgba(0, 0, 0, .125), 6px 6px 0 #fff, 7px 7px 0 rgba(0, 0, 0, .15);
+    box-shadow: 1px 1px 0 rgba(0, 0, 0, .1), 3px 3px 0 #fff, 4px 4px 0 rgba(0, 0, 0, .125), 6px 6px 0 #fff, 7px 7px 0 rgba(0, 0, 0, .15)
+}
+.form-control {
+    box-shadow: none;
+    padding: 8px 12px;
+    height: 38px;
+    line-height: 1.42857
+}
+.form-control:focus {
+    box-shadow: none
+}
+.input-group-addon {
+    font-size: 13px
+}
+.footer-content {
+    clear: both;
+    padding-top: 60px
+}
+.input-amount {
+    height: 38px
+}
+.input-amount .form-control {
+    position: relative;
+    z-index: 2;
+    border-radius: 4px!important;
+    padding-left: 45px;
+    background: 0 0
+}
+.input-amount .form-control:focus,
+.input-amount .form-control:hover {
+    background: 0 0
+}
+.input-amount .addon {
+    position: absolute;
+    display: block;
+    top: 1px;
+    z-index: 1;
+    height: 36px;
+    line-height: 36px;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none
+}
+.input-amount .addon.selector,
+.input-amount.is-percent .addon.currency-sign {
+    display: none
+}
+.input-amount .addon.currency-sign {
+    left: 1px;
+    width: 45px;
+    text-align: center;
+    font-size: 12px
+}
+.input-amount .addon.percent {
+    display: none;
+    right: 1px;
+    width: 30px;
+    text-align: left;
+    padding-left: 5px
+}
+.input-amount.is-percent .form-control {
+    padding-left: 12px;
+    padding-right: 30px;
+    text-align: right
+}
+.input-amount.is-percent .addon.percent {
+    display: block
+}
+.input-amount.with-selector .form-control {
+    padding-right: 30px
+}
+.input-amount.with-selector .addon.selector {
+    display: block;
+    width: 30px;
+    right: 1px;
+    z-index: 2
+}
+.input-amount.with-selector .addon.selector .btn {
+    display: block;
+    background: 0 0;
+    border: none;
+    border-radius: 0;
+    line-height: 36px;
+    height: 36px;
+    width: 30px;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    font-size: 12px;
+    color: #999;
+    outline: 0;
+    text-shadow: none;
+    box-shadow: none
+}
+.input-amount.with-selector .addon.selector .btn:active,
+.input-amount.with-selector .addon.selector .btn:focus,
+.input-amount.with-selector .addon.selector .btn:hover {
+    background: 0 0;
+    border: none;
+    text-decoration: none;
+    box-shadow: none;
+    color: #0466bd
+}
+.input-amount.with-selector.is-percent .form-control {
+    padding-right: 45px
+}
+.input-amount.with-selector.is-percent .addon.percent {
+    right: 31px;
+    width: 15px
+}
+.invoice-holder {
+    margin: 0;
+    padding: 0 225px 0 0;
+    position: relative
+}
+.invoice-holder .papers {
+    float: right;
+    width: 100%
+}
+.invoice-holder .invoice-controls.desktop {
+    float: right;
+    margin-right: -225px;
+    width: 210px;
+    position: relative
+}
+.invoice-holder .invoice-controls.desktop>.affix {
+    top: 25px
+}
+.invoice-holder .invoice-controls.desktop>.affix-el {
+    width: 210px;
+    padding: 15px 0 15px 15px
+}
+.invoice-holder .invoice-controls.mobile,
+.invoice-holder .mobile-btns {
+    display: none
+}
+.invoice-holder .invoice-controls .btns {
+    clear: both
+}
+.invoice-holder .invoice-controls .btns .btn-holder {
+    padding: 0;
+    margin: 0 0 10px
+}
+.invoice-holder .invoice-controls .section {
+    text-align: left
+}
+.invoice-holder .invoice-controls .section a,
+.invoice-holder .invoice-controls .section a:active,
+.invoice-holder .invoice-controls .section a:visited {
+    display: block;
+    width: 100%;
+    text-shadow: 0 0 2px #fff
+}
+.invoice-holder .invoice-controls .section a:hover {
+    color: #0466bd
+}
+.invoice-holder .invoice-controls .selected-currency {
+    color: #555;
+    margin: 15px 0 0;
+    padding: 0 0 0 15px;
+    font-size: 1.1em
+}
+.invoice-holder .invoice-controls .selected-currency .title {
+    color: #999
+}
+.invoice-holder .invoice-controls .selected-currency a {
+    color: inherit
+}
+.invoice-holder .invoice-controls .selected-currency a .edit-icon {
+    visibility: hidden
+}
+.invoice-holder .invoice-controls .selected-currency a:hover {
+    color: #0466bd
+}
+.invoice-holder .invoice-controls .selected-currency a:hover .edit-icon {
+    visibility: visible
+}
+.invoice-holder .invoice-controls .save-template {
+    margin: 10px 0;
+    padding: 0 15px;
+    clear: both
+}
+.invoice-holder .invoice-controls .save-template a {
+    padding: 6px 0;
+    line-height: 20px
+}
+.invoice-holder .invoice-controls .save-template .using-default {
+    color: #999;
+    font-size: 13px;
+    padding: 6px 0;
+    line-height: 20px
+}
+.invoice-holder .invoice-controls .my-invoices-btn {
+    margin: 15px 0 10px;
+    padding: 10px 0 0;
+    clear: both;
+    font-size: 1.2em;
+    border-top: 1px solid #ddd
+}
+.invoice-holder .invoice-controls .my-invoices-btn a .badge {
+    font-size: 14px
+}
+.my-invoices-btn a {
+    padding: 6px 15px;
+    border-radius: 4px;
+    color: #555
+}
+.my-invoices-btn a .badge {
+    background: #c14543;
+    text-shadow: none
+}
+.my-invoices-btn a:hover {
+    background: #4b94d9;
+    color: #fff!important;
+    text-shadow: none!important;
+    text-decoration: none
+}
+.my-invoices-btn a:hover .badge {
+    background: #fff;
+    color: #4b94d9
+}
+
+.two-col {
+    clear: both;
+    margin: 0 0 10px;
+    width: 100%
+}
+.two-col .col {
+    float: left;
+    width: 50%;
+    padding: 0 34px 0 0
+}
+.two-col .col-offset {
+    margin-left: 50%
+}
+.input-label {
+    padding-top: 0;
+    padding-bottom: 0;
+    color: #777;
+    background: 0 0;
+    border-color: transparent;
+    border-radius: 4px!important
+}
+.input-label:hover {
+    border-color: rgba(0, 0, 0, .1);
+    background-color: rgba(255, 255, 255, .05);
+    cursor: pointer
+}
+.input-label:focus {
+    cursor: text;
+    box-shadow: none;
+    border-color: #ccc;
+    background-color: rgba(255, 255, 255, .1)
+}
+.input-group.addon-input {
+    float: right;
+    margin: 1px 0;
+    clear: both;
+    position: relative
+}
+.input-group.addon-input .input-label {
+    text-align: right
+}
+.input-group.addon-input .delete {
+    position: absolute;
+    right: 0;
+    top: 0;
+    visibility: hidden
+}
+.invoice .input-group.addon-input .delete .btn {
+    width: 38px;
+    height: 38px;
+    line-height: 38px;
+    padding: 0;
+    color: #999
+}
+.invoice .input-group.addon-input .delete .btn:focus,
+.invoice .input-group.addon-input .delete .btn:hover {
+    color: #0466bd
+}
+.invoice .input-group.addon-input .field {
+    line-height: 34px;
+    padding-right: 10px
+}
+.invoice .input-group.addon-input>.input-group-addon {
+    padding: 0 1px 0 5px;
+    background: 0;
+    border: 0;
+    width: 150px;
+    text-align: left;
+    line-height: inherit
+}
+.invoice .input-group.addon-input>.input-group-addon>.form-control {
+    border-radius: 4px
+}
+.invoice .input-group.addon-input>.input-group-addon.value {
+    padding: 5px 11px
+}
+.invoice .input-group.addon-input>.input-group-addon.deleteable {
+    padding-right: 45px;
+    width: 195px
+}
+.invoice .input-group.addon-input:hover .delete {
+    visibility: visible
+}
+.invoice .input-group.addon-input.highlight {
+    font-weight: 700;
+    background: #f5f5f5;
+    border-radius: 4px;
+    color: #555;
+    padding: 5px 0 5px 15px
+}
+.invoice .input-group.addon-input.highlight>.field {
+    color: inherit
+}
+.invoice .input-group.addon-input.highlight>.value {
+    font-size: inherit;
+    font-weight: inherit
+}
+.invoice .field {
+    color: #777;
+    font-size: 1em;
+    text-align: right;
+    display: inline-block;
+    height: 26px;
+    padding: 0 5px;
+    line-height: 26px;
+    box-shadow: none
+}
+.invoice .field.bordered {
+    background: #353940;
+    border-radius: 4px
+}
+.invoice .field.bordered .input-label {
+    color: #fff
+}
+.invoice .logo {
+    text-align: left;
+    position: relative;
+    width: 200px;
+    display: table-cell;
+    vertical-align: middle;
+    overflow: hidden
+}
+.invoice .logo .placeholder {
+    width: 100%;
+    height: 130px;
+    background: #f5f5f5;
+    border-radius: 4px;
+    text-align: center;
+    padding: 50px 0 0;
+    border: 1px solid rgba(0, 0, 0, .1)
+}
+.invoice .logo .placeholder .main {
+    font-size: 1.2em;
+    color: #777
+}
+.invoice .logo .placeholder .secondary {
+    color: #aaa
+}
+.invoice .logo img {
+    border-radius: 4px;
+    max-width: 200px;
+    max-height: 150px;
+    overflow: hidden
+}
+.invoice .logo input[type=file] {
+    cursor: pointer!important;
+    width: 100%;
+    height: 20px;
+    left: 0;
+    opacity: 0;
+    position: absolute;
+    padding: 0;
+    line-height: 100%
+}
+.invoice .logo .remove-logo {
+    position: absolute;
+    display: block;
+    top: 5px;
+    left: 5px;
+    padding: 0 5px;
+    text-align: center;
+    border-radius: 3px;
+    color: #fff;
+    background: #3a3a3a;
+    box-shadow: none;
+    border: none
+}
+.invoice .contact.from .field,
+.invoice .logo-not-supported {
+    display: none
+}
+.invoice .logo .remove-logo:focus,
+.invoice .logo .remove-logo:hover {
+    text-decoration: none;
+    background: #4b94d9
+}
+.invoice .logo .file-1 {
+    top: 0
+}
+.invoice .logo .file-2 {
+    top: 20px
+}
+.invoice .logo .file-3 {
+    top: 40px
+}
+.invoice .logo .file-4 {
+    top: 60px
+}
+.invoice .logo .file-5 {
+    top: 80px
+}
+.invoice .logo .file-6 {
+    top: 100px
+}
+.invoice .logo .file-7 {
+    top: 120px
+}
+.invoice .logo .file-8 {
+    top: 140px
+}
+.invoice .logo:hover .placeholder {
+    background: #eee
+}
+.invoice .contact {
+    margin: 15px 0 0;
+    max-width: 275px
+}
+.invoice .contact .field {
+    text-align: left;
+    padding: 0;
+    height: 36px
+}
+.invoice .contact .value {
+    text-align: left;
+    padding-top: 0
+}
+.invoice .title,
+.invoice .title .subtitle .form-control {
+    text-align: right
+}
+.invoice .title {
+    margin: 0 30px 45px 0;
+    float: right;
+    max-width: 45%
+}
+.invoice .title .input-label {
+    margin: 15px 0 10px;
+    padding: 0 15px;
+    font-size: 2.75em;
+    font-weight: 200;
+    color: #353940;
+    text-align: right;
+    height: auto
+}
+.invoice .title .subtitle {
+    margin-right: 5px;
+    max-width: 170px;
+    float: right
+}
+.invoice .items-holder {
+    margin: 30px 0
+}
+.invoice .items-holder .items-table-header {
+    padding-right: 352px;
+    padding-bottom: 2px
+}
+.invoice .items-holder .items-table-header>div .field {
+    width: 100%;
+    text-align: left;
+    display: block;
+    border-radius: 0;
+    padding: 1px 0;
+    height: auto;
+    border-width: 0
+}
+.invoice .items-holder .items-table-header>div .field .input-label {
+    height: 26px
+}
+.invoice .items-holder .items-table-header>div .field .input-label:focus,
+.invoice .items-holder .items-table-header>div .field .input-label:hover {
+    border-color: transparent
+}
+.invoice .items-holder .items-table-header .amount,
+.invoice .items-holder .items-table-header .delete,
+.invoice .items-holder .items-table-header .quantity,
+.invoice .items-holder .items-table-header .unit_cost {
+    white-space: nowrap;
+    float: right
+}
+.invoice .items-holder .items-table-header .name .field.bordered {
+    border-radius: 4px 0 0 4px
+}
+.invoice .items-holder .items-table-header .quantity {
+    width: 92px;
+    margin-right: -92px
+}
+.invoice .items-holder .items-table-header .unit_cost {
+    width: 122px;
+    margin-right: -214px
+}
+.invoice .items-holder .items-table-header .amount {
+    width: 102px;
+    margin-right: -316px
+}
+.invoice .items-holder .items-table-header .amount .field.bordered {
+    border-radius: 0 4px 4px 0
+}
+.invoice .items-holder .items-table .item-row .main-row {
+    padding-right: 352px
+}
+.invoice .items-holder .items-table .item-row .main-row>div {
+    white-space: nowrap;
+    padding: 1px
+}
+.invoice .items-holder .items-table .item-row .main-row .amount,
+.invoice .items-holder .items-table .item-row .main-row .delete,
+.invoice .items-holder .items-table .item-row .main-row .quantity,
+.invoice .items-holder .items-table .item-row .main-row .unit_cost {
+    white-space: nowrap;
+    float: right
+}
+.invoice .items-holder .items-table .item-row .main-row .quantity {
+    width: 90px;
+    margin-right: -92px
+}
+.invoice .items-holder .items-table .item-row .main-row .unit_cost {
+    width: 120px;
+    margin-right: -214px
+}
+.invoice .items-holder .items-table .item-row .main-row .amount {
+    width: 100px;
+    margin-right: -316px
+}
+.invoice .items-holder .items-table .item-row .main-row .value {
+    padding: 10px 15px
+}
+.invoice .items-holder .items-table .item-row .main-row .delete {
+    width: 34px;
+    text-align: center;
+    line-height: 40px;
+    margin-right: -348px;
+    visibility: hidden
+}
+.invoice .items-holder .items-table .item-row .main-row .delete .delete-row {
+    color: #999;
+    border: none;
+    box-shadow: none;
+    background: 0 0;
+    padding: 0;
+    font-size: 14px
+}
+.invoice .items-holder .items-table .item-row .main-row .delete .delete-row:focus,
+.invoice .items-holder .items-table .item-row .main-row .delete .delete-row:hover {
+    color: #0466bd
+}
+.invoice .items-holder .items-table .item-row .details-row {
+    padding-right: 34px;
+    padding-bottom: 15px
+}
+.invoice .items-holder .items-table .item-row .details-row>.row {
+    margin: 0 -1px
+}
+.invoice .items-holder .items-table .item-row .details-row>.row>div {
+    padding: 0 1px
+}
+.invoice .items-holder .items-table .item-row .details-row .fields {
+    margin: 5px 0 0
+}
+.invoice .items-holder .items-table .item-row.ui-sortable-placeholder {
+    height: 34px;
+    border: 3px dashed #ccc;
+    visibility: visible!important;
+    margin: 2px 0
+}
+.invoice .items-holder .items-table .item-row:hover .delete {
+    visibility: visible
+}
+.invoice .items-holder .new-line {
+    margin-top: 2px;
+    padding-right: 34px
+}
+.invoice .rates .col {
+    padding-right: 0
+}
+.invoice .add-rates {
+    float: right;
+    width: 100%;
+    margin: 5px 34px 0 0;
+    padding: 0;
+    line-height: 25px;
+    text-align: right
+}
+.invoice .footer>div {
+    margin-right: 34px
+}
+.invoice .footer .notes-holder {
+    margin-top: 30px
+}
+.invoice .footer .terms-holder {
+    margin-top: 15px
+}
+.invoice .footer .field {
+    display: block;
+    text-align: left;
+    padding: 0;
+    height: 38px;
+    width: 150px;
+    margin: 0 0 1px
+}
+.invoice .footer .expandingText,
+.invoice .footer textarea {
+    min-height: 60px;
+    resize: none
+}
+@media (max-width: 991px) {
+    .invoice {
+        float: none
+    }
+    .invoice .input-group.addon-input {
+        width: auto
+    }
+}
+.container>.footer {
+    margin: 45px auto 30px;
+    text-align: center;
+    z-index: 1;
+    position: relative;
+    padding-top: 15px;
+    border-top: 2px solid #ddd;
+    max-width: 715px
+}
+.container>.footer .links {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+    text-align: center
+}
+.container>.footer .links li {
+    display: inline;
+    list-style-type: none;
+    padding: 0;
+    margin: 0
+}
+.container>.footer .links li a {
+    color: #555
+}
+.container>.footer .links li a:hover {
+    color: #0466bd
+}
+.container>.footer .links li+li {
+    margin-left: 15px
+}
+.container>.footer .made-by {
+    clear: both;
+    color: #4b94d9;
+    font-weight: 700;
+    margin: 5px 0 0;
+    font-size: 13px;
+    text-transform: uppercase
+}
+.empty-message,
+.my-invoices .invoice-card h3 span {
+    font-weight: 200
+}
+.container>.footer .made-by a {
+    color: inherit
+}
+.container>.footer .made-by a:hover {
+    color: #0466bd
+}
+.container>.footer .copyright {
+    font-size: .9em;
+    color: #999;
+    margin: 15px 0 0
+}
+.container>.footer .copyright .highlight {
+    color: #c00
+}
+.body {
+    background: #fff;
+    box-shadow: 1px 1px 2px rgba(0, 0, 0, .25);
+    border-radius: 4px;
+    color: #555;
+    max-width: 715px;
+    margin: 0 auto;
+    padding: 20px 30px 30px
+}
+.body h1 {
+    margin-bottom: 30px
+}
+.body dl,
+.body ol,
+.body p,
+.body ul {
+    line-height: 1.65em
+}
+.body dl dd {
+    margin-bottom: 15px
+}
+.body section {
+    margin: 0 0 45px
+}
+.my-invoices-holder .search .bar .icon {
+    margin-top: -13px
+}
+.my-invoices-holder .btn-toolbar {
+    text-align: right
+}
+.my-invoices-holder .my-invoices {
+    margin: 15px 0 30px
+}
+.my-invoices-holder .warning {
+    padding: 0 15px;
+    color: #c00
+}
+.my-invoices-holder .erase-everything {
+    margin: 30px 0 15px;
+    text-align: center
+}
+.my-invoices {
+    margin: 0
+}
+.my-invoices .invoice-card {
+    float: left;
+    margin: 10px 13px 0 0;
+    position: relative
+}
+.my-invoices .invoice-card a.tile {
+    display: block;
+    width: 150px;
+    height: 115px;
+    background: #fff;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    padding: 1px;
+    text-align: center;
+    color: #999;
+    position: relative
+}
+.my-invoices .invoice-card h3 {
+    font-size: 24px;
+    font-weight: 200;
+    margin: 25px 0 5px;
+    overflow: hidden;
+    color: #555
+}
+.my-invoices .invoice-card .to {
+    font-size: 14px;
+    color: #555;
+    line-height: 24px;
+    height: 24px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    padding: 0 10px
+}
+.my-invoices .invoice-card .date {
+    font-size: 12px
+}
+.my-invoices .invoice-card .btn-trash {
+    box-shadow: none;
+    border-radius: 0;
+    background: 0 0;
+    border: none;
+    position: absolute;
+    right: 0;
+    top: 0;
+    color: #999;
+    visibility: hidden
+}
+.my-invoices .invoice-card .btn-trash:hover {
+    color: #c14543
+}
+.my-invoices .invoice-card .draft {
+    position: absolute;
+    left: 10px;
+    top: 6px;
+    line-height: 20px;
+    text-transform: uppercase;
+    font-size: 12px;
+    color: orange;
+    text-shadow: 1px 1px 2px #fff
+}
+.my-invoices .invoice-card .draft:before {
+    content: "Draft"
+}
+.my-invoices .invoice-card a.tile:hover {
+    text-decoration: none;
+    border-color: #0466bd
+}
+.my-invoices .invoice-card a.tile:hover .btn-trash {
+    visibility: visible
+}
+.my-invoices .invoice-card:last-child {
+    margin-right: 0
+}
+.empty-message {
+    color: #999;
+    font-size: 18px;
+    margin: 20px 0;
+    text-align: center;
+    width: 100%
+}
+.required {
+    color: red
+}
+.delivery-confirmation-label,
+.no-spam-label {
+    color: #777;
+    padding-top: 10px;
+    font-style: italic
+}
+.no-spam-label {
+    padding-bottom: 10px
+}
+.attach-note {
+    line-height: 36px;
+    height: 36px;
+    color: #999;
+    float: left
+}
+.modal {
+    -webkit-overflow-scrolling: auto
+}
+.modal-backdrop {
+    background: #000;
+    bottom: 0
+}
+.modal-header .close {
+    display: block;
+    height: 26px;
+    line-height: 26px;
+    margin-top: -2px;
+    text-align: center;
+    width: 20px;
+    opacity: 1;
+    color: #ccc;
+    font-size: 21px
+}
+.modal-footer .btn-primary {
+    padding-top: 8px
+}
+body.modal-open .sumome-share-client-wrapper {
+    z-index: 1000!important;
+    display: none!important
+}
+.payment-option {
+    margin: 0 0 5px
+}
+.payment-option label {
+    font-weight: 400
+}
+.payment-option .recipient {
+    margin: 0 0 15px 20px;
+    font-style: italic;
+    color: #777
+}
+.payment-option .recipient strong {
+    color: #54bf83
+}
+.payment-option .input-cashtag {
+    max-width: 140px;
+    display: inline;
+    margin-left: 5px
+}
+.payment-option:first-child {
+    margin-top: 7px
+}
+.payment-option:last-child,
+.payment-option:last-child .recipient {
+    margin-bottom: 0
+}
+.help h3 {
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 15px;
+    margin-bottom: 20px
+}
+.thanks-social {
+    margin: 15px 0;
+    height: 34px;
+    position: relative;
+    overflow: hidden
+}
+.thanks-social .email-btn,
+.thanks-social .fb-like,
+.thanks-social .twitter-share-button {
+    position: absolute!important;
+    top: 0
+}
+.thanks-social .email-btn {
+    left: 0
+}
+.thanks-social .twitter-share-button {
+    left: 50px;
+    top: 1px
+}
+.thanks-social .fb-like {
+    left: 140px;
+    top: 1px
+}
+.modal-selector .search {
+    border-bottom: 1px solid #ccc;
+    padding: 0 160px 10px 15px;
+    margin: -5px -15px 0;
+    position: relative
+}
+.modal-selector .search .searchbar {
+    max-width: 100%
+}
+.modal-selector:not(.wrap) .search .action {
+    position: absolute;
+    right: 15px;
+    top: 2px
+}
+.modal-selector.slim .search {
+    padding-right: 90px
+}
+.modal-selector.no-action .search,
+.modal-selector.wrap .search {
+    padding-right: 15px
+}
+.modal-selector.wrap .action {
+    margin: 5px 0 0
+}
+@media (max-width: 767px) {
+    .modal-selector:not(.slim) .search {
+        padding: 0 15px 10px
+    }
+    .modal-selector:not(.wrap):not(.slim) .search .action {
+        position: relative;
+        top: auto;
+        right: auto;
+        margin: 5px 0 0
+    }
+}
+.currencies-list {
+    margin: 0 -15px -15px;
+    border-radius: 0 0 4px 4px;
+    max-height: 287px;
+    overflow-y: scroll
+}
+.currencies-list .empty {
+    margin: 15px 0;
+    padding: 0 15px
+}
+.currency-symbol,
+.negative-sign {
+    margin-right: 2px
+}
+.currencies-list .currency {
+    display: block;
+    outline: 0;
+    height: 36px;
+    position: relative;
+    border-bottom: 1px solid #ccc;
+    padding: 0 85px 0 5px;
+    text-decoration: none
+}
+.currencies-list .currency .title {
+    height: 36px;
+    line-height: 36px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    padding: 0 10px;
+    font-size: 13px;
+    color: #555
+}
+.currencies-list .currency .symbol {
+    height: 36px;
+    line-height: 36px;
+    position: absolute;
+    right: 30px;
+    top: 0;
+    width: 55px;
+    text-align: center;
+    font-size: 1em;
+    font-weight: 200;
+    color: #999
+}
+.currencies-list .currency .arrow {
+    position: absolute;
+    right: 15px;
+    top: 0;
+    height: 36px;
+    line-height: 36px;
+    color: #ccc
+}
+.currencies-list .currency .arrow:before {
+    content: "\f125"
+}
+.currencies-list .currency:focus,
+.currencies-list .currency:hover {
+    cursor: pointer;
+    background: #eee
+}
+.currencies-list .currency:focus .arrow,
+.currencies-list .currency:hover .arrow {
+    color: #999
+}
+.currencies-list .currency:last-child {
+    border-bottom: none
+}
+.searchbar {
+    width: 100%;
+    max-width: 300px;
+    transition-property: width;
+    transition-duration: .5s
+}
+.searchbar .bar {
+    height: 35px;
+    position: relative
+}
+.searchbar .bar .icon {
+    position: absolute;
+    height: 24px;
+    left: 15px;
+    top: 50%;
+    margin-top: -10px;
+    font-size: 20px;
+    color: #999;
+    line-height: 24px;
+    transition-property: color;
+    transition-duration: .5s
+}
+.searchbar .bar .icon.right {
+    left: auto;
+    right: 0;
+    margin-top: 0;
+    top: 2px;
+    line-height: auto;
+    height: auto
+}
+.searchbar .bar .form-control {
+    height: 35px;
+    padding-left: 40px;
+    border: 1px solid rgba(255, 255, 255, .15);
+    background: 0 0;
+    transition-property: border;
+    transition-duration: .5s;
+    color: #fff
+}
+.searchbar .bar .form-control:focus {
+    box-shadow: none;
+    background: 0 0
+}
+.searchbar .bar .loading {
+    display: none;
+    position: absolute;
+    right: 10px;
+    width: 16px;
+    height: 16px;
+    top: 50%;
+    margin-top: -8px
+}
+.searchbar.light.is-loading .bar .loading {
+    display: block
+}
+.searchbar.light .bar .form-control {
+    color: #555;
+    border-color: #ccc
+}
+.searchbar.focus .bar .form-control,
+.searchbar:hover .bar .form-control {
+    border-color: #4b94d9
+}
+.searchbar.focus .bar .icon {
+    color: #4b94d9
+}
+.scrollable {
+    overflow-y: scroll!important;
+    -webkit-transition-property: top, bottom;
+    transition-property: top, bottom;
+    -webkit-transition-duration: .2s, .2s;
+    transition-duration: .2s, .2s;
+    -webkit-transition-timing-function: linear, linear;
+    transition-timing-function: linear, linear;
+    -webkit-overflow-scrolling: touch
+}
+.currency-amount {
+    line-height: 1
+}
+.currency-symbol {
+    font-size: .95em
+}
+.currency-decimal {
+    display: inline-block;
+    overflow: hidden;
+    width: 0;
+    height: 0
+}
+.currency-fraction {
+    font-size: .8em;
+    vertical-align: text-top;
+    font-weight: 400;
+    margin-left: .2em
+}
+hr {
+    border-color: #ccc
+}
+.ng-cloak {
+    display: none
+}
+.ng-invalid.ng-dirty {
+    border-color: #c00
+}
+input[type=number] {
+    -moz-appearance: textfield
+}
+input::-webkit-inner-spin-button,
+input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0
+}
+.noselect {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none
+}
+.filereader .logo {
+    display: table-cell
+}
+.filereader .logo-not-supported,
+.no-filereader .logo {
+    display: none
+}
+.no-filereader .logo-not-supported {
+    display: block
+}
+.upgrade-page .navbar .navbar-header {
+    float: none
+}
+.upgrade-page .navbar .navbar-header .navbar-brand {
+    float: none;
+    margin: 0 auto;
+    width: 143px;
+    display: block
+}
+.upgrade-page .navbar .btns {
+    display: none
+}
+.upgrade {
+    position: relative;
+    max-width: 800px;
+    padding-left: 60px;
+    padding-right: 60px
+}
+.upgrade h1,
+.upgrade h2 {
+    padding: 0;
+    text-align: center
+}
+.upgrade h1 {
+    margin: 0
+}
+.upgrade h2 {
+    margin: 15px 0 0;
+    font-size: 18px;
+    position: relative;
+    z-index: 1
+}
+.upgrade h2 span {
+    position: relative;
+    z-index: 1;
+    background: #fff;
+    padding: 0 15px
+}
+.upgrade h2:after {
+    display: block;
+    content: "";
+    height: 2px;
+    width: 100%;
+    background: #ccc;
+    position: absolute;
+    z-index: 0;
+    top: 50%;
+    left: 0
+}
+.upgrade .plans {
+    margin: 45px 0 0
+}
+.upgrade .plans .plan {
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    padding: 30px 15px;
+    text-align: center;
+    float: left;
+    width: 50%;
+    position: relative;
+    background: #fff
+}
+.upgrade .plans .plan .name {
+    font-size: 18px;
+    padding: 0 10px;
+    margin: 0 0 15px;
+    text-transform: uppercase;
+    font-weight: 300;
+    letter-spacing: 1px
+}
+.upgrade .plans .plan .price {
+    width: 80px;
+    height: 80px;
+    border-radius: 500px;
+    background: #54bf83;
+    color: #fff;
+    position: absolute;
+    left: -20px;
+    top: -20px;
+    z-index: 2;
+    box-shadow: 0 10px 20px #ccc;
+    border: 2px solid rgba(0, 0, 0, .1)
+}
+.upgrade .plans .plan .price .starts {
+    font-size: 10px;
+    margin: 15px 0 0;
+    text-transform: uppercase
+}
+.upgrade .plans .plan .price .number {
+    font-size: 20px;
+    line-height: 1;
+    margin: 2px 0 0;
+    text-shadow: 1px 1px 1px rgba(0, 0, 0, .25)
+}
+.upgrade .plans .plan .price .number .per {
+    font-size: 12px
+}
+.upgrade .plans .plan .trial {
+    color: #54bf83;
+    margin: 25px 0 0;
+    font-weight: 700
+}
+.upgrade .plans .plan .cta {
+    margin: 10px 0 0
+}
+.upgrade .plans .plan .cta .btn {
+    max-width: 270px;
+    margin: 0 auto
+}
+.upgrade .plans .plan .cta .disclaimer {
+    margin: 5px 0 0;
+    color: #999;
+    font-size: 12px;
+    padding: 0 10px
+}
+.upgrade .plans .plan .features {
+    margin: 15px 0 0
+}
+.upgrade .plans .plan .features h4 {
+    padding: 0 10px;
+    font-size: 16px
+}
+.upgrade .plans .plan .features ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0
+}
+.upgrade .plans .plan .features ul li {
+    margin: 0;
+    padding: 0;
+    line-height: 45px;
+    font-size: 16px
+}
+.upgrade .plans .plan .features ul li .info {
+    color: inherit;
+    border-bottom: 1px dashed #4b94d9
+}
+.upgrade .plans .plan.pro {
+    width: 55%
+}
+.upgrade .plans .plan.free {
+    background: #f5f5f5;
+    border-width: 1px 1px 1px 0;
+    border-radius: 0 5px 5px 0;
+    margin-top: 60px;
+    width: 45%
+}
+.upgrade .plans .plan.free .cta .disclaimer,
+.upgrade .plans .plan.free .trial {
+    visibility: hidden
+}
+.upgrade .questions {
+    margin: 45px 0 0;
+    font-size: 18px;
+    text-align: center
+}
+.upgrade .no-thanks {
+    position: absolute;
+    left: 30px;
+    top: 15px
+}
+.upgrade .no-thanks a {
+    color: #999
+}
+.upgrade .no-thanks a:hover {
+    color: #0466bd
+}
+@media (max-width: 991px) {
+    .invoice-holder {
+        padding: 0!important
+    }
+    .invoice-holder .invoice-controls.desktop {
+        display: none
+    }
+    .invoice-holder .invoice-controls.mobile {
+        display: block
+    }
+    .invoice-holder .invoice-controls {
+        margin: 0;
+        padding: 20px 0 0;
+        float: none;
+        clear: both;
+        width: 100%
+    }
+    .invoice-holder .invoice-controls .btns {
+        max-width: 450px;
+        margin: 0 auto
+    }
+    .invoice-holder .invoice-controls .btns .btn-holder {
+        margin: 0;
+        padding: 0
+    }
+    .invoice-holder .invoice-controls .btns .btn-holder .btn {
+        max-width: 210px;
+        float: left;
+        margin: 0 15px 0 0
+    }
+    .invoice-holder .invoice-controls .section {
+        text-align: center;
+        padding-left: 0;
+        padding-right: 0
+    }
+    .help {
+        margin: 0
+    }
+    .my-invoices .invoice-card {
+        margin-right: 12px
+    }
+    .my-invoices .invoice-card a.tile {
+        width: 140px
+    }
+    .container>.footer {
+        margin: 45px auto;
+        max-width: 400px
+    }
+}
+@media (max-width: 767px) {
+    .invoice-holder .invoice .input-group.addon-input .delete,
+    .my-invoices .invoice-card .btn-trash {
+        visibility: visible
+    }
+    .navbar .navbar-header .navbar-brand {
+        float: none;
+        margin: 0 auto;
+        width: 143px;
+        display: block
+    }
+    .invoice-holder .invoice .items-holder .items-table .item-row .main-row .sortable-handle,
+    .invoice-holder .invoice .items-holder .items-table-header,
+    .invoice-holder .invoice .logo .file-4,
+    .invoice-holder .invoice .logo .file-5,
+    .invoice-holder .invoice .logo .file-6,
+    .invoice-holder .invoice .logo .file-7,
+    .invoice-holder .invoice .logo .file-8 {
+        display: none
+    }
+    .navbar .btns {
+        margin: 0 auto;
+        float: none
+    }
+    .navbar .btns li {
+        height: 43px
+    }
+    .navbar .btns li .btn-link,
+    .navbar .btns li a {
+        margin-top: 0
+    }
+    .learn-more.show {
+        height: auto
+    }
+    .papers {
+        padding: 10px
+    }
+    .invoice-holder {
+        margin: 0 auto;
+        max-width: 480px
+    }
+    .invoice-holder .invoice {
+        margin: 0;
+        float: none
+    }
+    .invoice-holder .invoice .logo {
+        height: 60px
+    }
+    .invoice-holder .invoice .logo .placeholder {
+        padding: 15px 0 0;
+        height: 60px
+    }
+    .invoice-holder .invoice .input-group.addon-input {
+        width: 100%
+    }
+    .invoice-holder .invoice .input-group.addon-input:not(.no-input) {
+        float: none
+    }
+    .invoice-holder .invoice .input-group.addon-input.no-input {
+        float: none;
+        margin: 1px 0
+    }
+    .invoice-holder .invoice .title {
+        margin: 0 0 15px;
+        width: 100%;
+        float: none;
+        height: auto;
+        text-align: left
+    }
+    .invoice-holder .invoice .title .input-label {
+        text-align: left;
+        font-size: 2.5em;
+        margin-top: 5px;
+        padding: 0 15px 0 5px;
+        height: auto
+    }
+    .invoice-holder .invoice .title .subtitle {
+        margin: 0;
+        float: none
+    }
+    .invoice-holder .invoice .title .subtitle .form-control {
+        text-align: left
+    }
+    .invoice-holder .invoice .two-col .col {
+        float: none;
+        width: 100%;
+        padding: 0
+    }
+    .invoice-holder .invoice .two-col .col-offset {
+        margin: 0
+    }
+    .invoice-holder .invoice .contact {
+        min-height: 0;
+        max-width: 100%
+    }
+    .invoice-holder .invoice .contact .field {
+        float: none;
+        height: auto;
+        margin-left: 0;
+        width: auto;
+        text-align: left;
+        padding: 0
+    }
+    .invoice-holder .invoice .contact .field .value {
+        float: none;
+        padding-top: 0;
+        margin-bottom: 25px
+    }
+    .invoice-holder .invoice .fields {
+        margin-top: 30px
+    }
+    .invoice-holder .invoice .items-holder .items-table {
+        border-radius: 4px;
+        overflow: hidden;
+        box-shadow: inset 0 1px 1px rgba(0, 0, 0, .05);
+        border: 1px solid #ddd
+    }
+    .invoice-holder .invoice .items-holder .items-table .item-row {
+        position: relative;
+        padding: 10px 15px;
+        border-top: 1px solid #ddd
+    }
+    .invoice-holder .invoice .items-holder .items-table .item-row .main-row {
+        padding: 0
+    }
+    .invoice-holder .invoice .items-holder .items-table .item-row .main-row .amount,
+    .invoice-holder .invoice .items-holder .items-table .item-row .main-row .delete,
+    .invoice-holder .invoice .items-holder .items-table .item-row .main-row .more,
+    .invoice-holder .invoice .items-holder .items-table .item-row .main-row .quantity,
+    .invoice-holder .invoice .items-holder .items-table .item-row .main-row .unit_cost {
+        float: none;
+        margin: 0
+    }
+    .invoice-holder .invoice .items-holder .items-table .item-row .main-row .delete {
+        position: absolute;
+        top: 7px;
+        right: 10px;
+        z-index: 2;
+        visibility: visible
+    }
+    .invoice-holder .invoice .items-holder .items-table .item-row .main-row .more {
+        position: absolute;
+        top: 10px;
+        right: 44px
+    }
+    .invoice-holder .invoice .items-holder .items-table .item-row .main-row .amount:before {
+        content: "Amount: ";
+        color: #999
+    }
+    .invoice-holder .invoice .items-holder .items-table .item-row .main-row .amount {
+        padding: 8px 5px
+    }
+    .invoice-holder .invoice .items-holder .items-table .item-row .main-row .unit_cost {
+        float: left
+    }
+    .invoice-holder .invoice .items-holder .items-table .item-row .main-row .unit_cost .form-control {
+        max-width: 100px
+    }
+    .invoice-holder .invoice .items-holder .items-table .item-row .main-row .quantity {
+        position: relative;
+        float: left;
+        width: 115px;
+        padding-left: 20px
+    }
+    .invoice-holder .invoice .items-holder .items-table .item-row .main-row .quantity .form-control {
+        max-width: 95px
+    }
+    .invoice-holder .invoice .items-holder .items-table .item-row .main-row .quantity:after {
+        content: "\00D7";
+        line-height: 35px;
+        position: absolute;
+        left: 5px;
+        top: 0
+    }
+    .invoice-holder .invoice .items-holder .items-table .item-row .main-row .name {
+        clear: both
+    }
+    .invoice-holder .invoice .items-holder .items-table .item-row .details-row {
+        border-top: 1px solid #e7e7e7;
+        margin-top: 5px;
+        padding: 5px 15px 0
+    }
+    .invoice-holder .invoice .items-holder .items-table .item-row .details-row .row>div {
+        margin: 1px 0 0
+    }
+    .invoice-holder .invoice .items-holder .items-table .item-row:first-child {
+        border-top: 0
+    }
+    .invoice-holder .invoice .items-holder .new-line {
+        padding: 0;
+        margin: 5px 0 0
+    }
+    .invoice-holder .invoice .footer {
+        padding: 0
+    }
+    .invoice-holder .invoice .footer>div {
+        margin-left: 0;
+        margin-right: 0
+    }
+    .invoice-holder .mobile-btns {
+        display: block;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 55px;
+        background: rgba(255, 255, 255, .85);
+        border-top: 1px solid #ccc;
+        z-index: 500;
+        padding: 10px 15px
+    }
+    .invoice-holder .mobile-btns .inner {
+        position: relative;
+        max-width: 480px;
+        margin: 0 auto
+    }
+    .invoice-holder .mobile-btns .right {
+        position: absolute;
+        top: 0;
+        right: 0
+    }
+    .invoice-holder .mobile-btns .right .btn-link {
+        border-bottom: 2px solid transparent
+    }
+    .invoice-holder .invoice-controls {
+        margin: 0
+    }
+    .invoice-holder .invoice-controls .btns {
+        clear: both;
+        margin: 10px auto;
+        text-align: center
+    }
+    .invoice-holder .invoice-controls .btns button {
+        margin: 0 15px 5px 0
+    }
+    .my-invoices-holder .btn-toolbar {
+        text-align: left;
+        margin: 15px 0 0
+    }
+    .container>.footer {
+        margin-bottom: 90px
+    }
+    .upgrade {
+        padding: 30px 20px
+    }
+    .upgrade .no-thanks {
+        display: none
+    }
+    .upgrade .plans .plan {
+        float: none
+    }
+    .upgrade .plans .plan.pro {
+        width: 100%
+    }
+    .upgrade .plans .plan.free {
+        width: 90%;
+        margin: 0 auto;
+        border-width: 0 1px 1px;
+        border-radius: 0 0 5px 5px
+    }
+}
+
+    </style>
+<div>
+	this is a dashboard page...
+	<button class="btn btn-primary" ng-click="verifyAccount()">Verify Account</button>
+	<button class="btn btn-default" ng-click="open()">Verify Account</button>
+</div>
+
+<div class="invoice-box">
+        <table cellpadding="0" cellspacing="0">
+            <tr class="top">
+                <td colspan="4">
+                    <table>
+                        <tr>
+                            <td class="title">
+                              <!--   <img src="{LOGO_URL}" style="width:100%; max-width:300px;">
+                            </td> -->
+
+                            <div class="two-col clearfix">
+								<div class="title">
+		                            <div class="col">
+										<div class="logo noselect">
+										  	<div class="placeholder">
+										  		<div class="main"><span class="ion-plus-round"></span> Add Your Logo</div>
+										  	</div>
+											<img ng-show="invoice.logo" ng-src="" alt="Invoice Logo">
+											<input type="file" accept="image/*" class="file-1">
+											<button class="remove-logo"><span class="ion-close-round"></span></button>
+										</div>
+										<div class="contact from">
+											<div class="field">
+												<input type="text" class="input-label form-control" name="from_title" value="From" />
+											</div>
+											<div class="value">
+												<textarea class="form-control" placeholder="Who is this invoice from?" name="from"></textarea>
+											</div>
+										</div>
+
+										<div class="contact to">
+											<div class="field">
+												<input type="text" class="input-label form-control" name="to_title" value="Bill To" />
+											</div>
+											<div class="value">
+												<textarea class="form-control" placeholder="Who is this invoice to?" name="to"></textarea>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+							</td>
+                            <td>
+                            	<div class="two-col clearfix">
+	                            	<div class="title">
+										<input type="text" class="form-control input-label" name="header" value="INVOICE" />
+										<div class="subtitle">
+											<div class="input-group">
+												<span class="input-group-addon">#</span>
+												<input class="form-control" type="text" name="number" />
+											</div>
+										</div>
+									</div>
+
+									<div class="col">
+										<div class="input-group addon-input">
+											<input class="input-label form-control" type="text" name="date_title" value="Date" />
+											<div class="input-group-addon">
+												<input id="invoiceDate" class="form-control datepicker" type="text" name="date" value="Nov 8, 2016" />
+											</div>
+										</div>
+
+										<div class="input-group addon-input">
+											<input class="input-label form-control" type="text" name="due_date_title" value="Due Date" />
+											<div class="input-group-addon">
+												<input id="invoiceDueDate" class="form-control datepicker" type="text" name="due_date" />
+											</div>
+										</div>
+
+										<div class="input-group addon-input highlight">
+											<input class="input-label form-control" type="text" name="balance_title" value="Balance" />
+											<div class="input-group-addon value"><span class="currency-symbol">$</span>0</div>
+										</div>
+									</div>
+								</div>
+
+                                Invoice #: {INVOICE_ID}<br>
+                                Created: {CREATION_DATE}<br>
+                                Due: {INVOICE_DUE}
+                            </td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+            
+            <tr class="information">
+                <td colspan="4">
+                    <table>
+                        <tr>
+                            <td>
+                                {FROM_ADDRESS_LINE1}<br>
+                                {FROM_ADDRESS_LINE2}<br>
+                                {FROM_ADDRESS_LINE3}
+                            </td>
+                            
+                            <td>
+                                {TO_ADDRESS_LINE1}<br>
+                                {TO_ADDRESS_LINE2}<br>
+                                {TO_EMAIL_ADDRESS}
+                            </td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+            
+            <tr class="heading">
+                <td>
+                    Item
+                </td>
+                
+				<td>
+                    Quantity
+                </td>
+				
+                <td>
+                    Unit Price
+                </td>
+				
+                <td>
+                    Unit Price
+                </td>
+            </tr>
+            
+            <tr class="item">
+                <td>
+                    {ITEM_DESCRIPTION}
+                </td>
+				
+				<td>
+                    {ITEM_QUANTITY}
+                </td>
+                
+                <td>
+                    {ITEM_UNIT_PRICE}
+                </td>
+                
+                <td>
+                    {ITEM_PRICE}
+                </td>
+            </tr>
+            
+            <tr class="total">
+                <td></td><td></td><td></td>
+                
+                <td>
+                   Total: {TOTAL}
+                </td>
+            </tr>
+        </table>
+    </div>

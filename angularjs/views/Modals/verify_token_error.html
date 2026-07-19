@@ -1,0 +1,20 @@
+<div class="modal-content">
+     <!-- Modal Header -->
+    <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" ng-click="cancel()">
+           <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+        </button>
+        <h4 class="modal-title">Verifying Credentials</h4>
+    </div>
+
+    <!-- Modal Body -->
+    <div class="modal-body">
+		<p class="text-center">{{token_message}}</p>
+  	</div>
+    <!-- Modal Footer -->
+    <div class="modal-footer" ng-controller="AuthController">
+        <p>Go back to: <a href="#/" ng-click="forget_password()" style="text-decoration:none;">
+	    	<i class="fa fa-arrow-left" aria-hidden="true"></i> Forget Password</a>
+		</p>
+    </div>
+</div>

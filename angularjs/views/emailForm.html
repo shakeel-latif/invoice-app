@@ -1,0 +1,43 @@
+<form name="emailForm" ng-submit="sendViaEmail(emailForm.$valid, email)" class="email-form">
+	<div class="modal-header">
+		<a role="button" class="close" ng-click="cancelMail()" aria-hidden="true">&times;</a>
+		<h4 class="modal-title">Send Invoice</h4>
+	</div>
+	<div class="modal-body form-horizontal">
+		<p class="alert alert-danger" ng-show="error">{{error}}</p>
+		<div class="form-group">
+			<label class="control-label col-sm-3">To <span class="required">*</span></label>
+			<div class="col-sm-9">
+				<div class="input-group">
+					<span class="input-group-addon">{{invoiceOBJ.billTo|limitTo:20}}</span>
+					<input type="email" class="form-control" placeholder="Your client's email address" name="to_mail" ng-model="email.to_mail" ng-required="true">
+				</div>
+			</div>
+			<div class="col-sm-9 col-sm-offset-3 no-spam-label">
+				<span class="ion-locked"></span> We promise to never spam your client's email address. We hate spam just as much as you.
+			</div>
+		</div>
+		<div class="form-group">
+			<label class="control-label col-sm-3">From <span class="required">*</span></label>
+			<div class="col-sm-9">
+				<div class="input-group">
+					<span class="input-group-addon">{{invoiceOBJ.from|limitTo:20}}</span>
+					<input type="email" class="form-control" placeholder="Your email address" name="from_mail" ng-model="email.from_mail" ng-required="true">
+				</div>
+			</div>
+			<div class="col-sm-9 col-sm-offset-3 delivery-confirmation-label">You will receive a delivery confirmation with a copy of your invoice.</div>
+		</div>
+		<div class="form-group">
+			<label class="control-label col-sm-3">Message <span class="required">*</span></label>
+			<div class="col-sm-9">
+				<textarea class="form-control" ng-model="email.message_mail" placeholder="A friendly message to your client" ng-required="true"></textarea>
+			</div>
+		</div>
+	</div>
+	<div class="modal-footer">
+		<div class="attach-note">
+			<span class="glyphicon glyphicon-paperclip"></span> Invoice Attached
+		</div>
+		<button type="submit" class="btn btn-primary Button" ng-disabled="emailForm.$invalid">Send</button>
+	</div>
+</form>

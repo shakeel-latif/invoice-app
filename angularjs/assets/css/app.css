@@ -1,0 +1,207 @@
+/* App-level layout tweaks — Bootstrap only */
+
+body {
+  background: #f0f0f0;
+  min-height: 100%;
+}
+
+.app-topnav {
+  background: #353940;
+  border: none;
+  border-radius: 0;
+  margin-bottom: 0;
+  min-height: 50px;
+}
+
+.app-topnav .navbar-brand {
+  color: #fff !important;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.app-topnav .navbar-brand:hover,
+.app-topnav .navbar-brand:focus {
+  color: #ddd !important;
+}
+
+.app-topnav .nav > li > a,
+.app-topnav .nav > li > span {
+  color: #cfd3d8 !important;
+  cursor: pointer;
+  display: block;
+  padding: 15px;
+}
+
+.app-topnav .nav > li > a:hover,
+.app-topnav .nav > li > span:hover {
+  color: #fff !important;
+  background: transparent;
+}
+
+.app-page {
+  max-width: 960px;
+  margin: 24px auto 40px;
+  padding: 0 15px;
+}
+
+.app-panel {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 3px;
+  padding: 20px 22px 24px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.app-panel h2 {
+  margin-top: 0;
+  margin-bottom: 18px;
+  font-size: 24px;
+}
+
+.app-panel .page-actions {
+  margin-bottom: 16px;
+}
+
+.app-panel .page-actions .btn {
+  margin-right: 6px;
+  margin-bottom: 6px;
+}
+
+.table-invoices > thead > tr > th {
+  background: #353940;
+  color: #fff;
+  border-bottom: 0;
+  font-weight: 600;
+  white-space:nowrap;
+}
+
+.table-invoices > tbody > tr > td {
+  vertical-align: middle;
+}
+
+.table-invoices .actions .btn {
+  margin-right: 4px;
+}
+
+.invoice-doc-type {
+  margin-bottom: 12px;
+}
+
+.invoice-doc-type select {
+  display: inline-block;
+  width: auto;
+  min-width: 160px;
+  margin-left: 6px;
+}
+
+.invoice .footer .btn {
+  margin-right: 6px;
+  margin-bottom: 8px;
+}
+
+.invoice-nav-fallback {
+  margin: 0;
+  padding: 10px 15px;
+  background: #353940;
+}
+
+.invoice-nav-fallback li {
+  display: inline-block;
+  margin-right: 12px;
+}
+
+.invoice-nav-fallback a,
+.invoice-nav-fallback span {
+  color: #cfd3d8;
+  cursor: pointer;
+}
+
+.invoice-nav-fallback a:hover,
+.invoice-nav-fallback span:hover {
+  color: #fff;
+  text-decoration: none;
+}
+
+.profile-stats {
+  margin: 0 0 18px;
+  padding: 0;
+  list-style: none;
+}
+
+.profile-stats li {
+  display: inline-block;
+  margin: 0 8px 8px 0;
+}
+
+.profile-stats a {
+  display: inline-block;
+  padding: 8px 12px;
+  background: #f5f5f5;
+  border: 1px solid #ddd;
+  border-radius: 3px;
+  color: #333;
+}
+
+.profile-stats a:hover {
+  background: #e9e9e9;
+  text-decoration: none;
+}
+
+.profile-logo {
+  margin-bottom: 18px;
+}
+
+.profile-form .form-group label {
+  font-weight: 600;
+  color: #555;
+}
+
+.muted-empty {
+  color: #888;
+  padding: 12px 0;
+}
+
+/* CKEditor — sit cleaner inside profile panel */
+.cke {
+  border-radius: 3px !important;
+  overflow: hidden;
+}
+
+.cke_chrome {
+  border-color: #ccc !important;
+  box-shadow: none !important;
+}
+
+.cke_top {
+  border-bottom-color: #c5c9ce !important;
+}
+
+.cke_bottom {
+  border-top-color: #c5c9ce !important;
+  background: #f3f4f5 !important;
+}
+
+.cke_contents {
+  background: #fff !important;
+}
+
+.download-ok {
+  max-width: 520px;
+  margin: 60px auto;
+  text-align: center;
+}
+
+/* Keep papers/invoice card readable on gray body */
+.papers {
+  padding-top: 12px;
+}
+
+@media (max-width: 767px) {
+  .app-page {
+    margin-top: 12px;
+  }
+
+  .app-panel {
+    padding: 14px;
+  }
+}
